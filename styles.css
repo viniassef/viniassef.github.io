@@ -112,9 +112,9 @@ a:focus-visible {
 .writing h2 {
   margin: 0 0 1rem;
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 1.5rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
