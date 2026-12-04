@@ -157,6 +157,13 @@ a:focus-visible {
   text-decoration: none;
 }
 
+.site svg {
+  width: 1em;
+  height: 1em;
+  margin-right: 0.4em;
+  vertical-align: -0.14em;
+}
+
 .site a:hover {
   color: var(--text);
   text-decoration: underline;
