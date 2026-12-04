@@ -137,6 +137,25 @@ a:focus-visible {
   margin: 0;
   padding: 0;
   list-style: none;
+  counter-reset: post;
+}
+
+.post-list li {
+  position: relative;
+  padding-left: 2.5rem;
+  counter-increment: post;
+}
+
+.post-list li::before {
+  content: counter(post);
+  position: absolute;
+  top: 0.1em;
+  left: 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
 }
 
 .post-title {
