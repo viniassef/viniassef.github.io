@@ -109,13 +109,26 @@ a:focus-visible {
   margin-top: 2.75rem;
 }
 
+.writing-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
 .writing h2 {
-  margin: 0 0 1rem;
+  margin: 0;
   color: var(--muted);
   font-size: 1.5rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+.all-posts {
+  font-size: 1.05rem;
+  white-space: nowrap;
 }
 
 .post-list {
