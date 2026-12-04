@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Publishing This Site with an AI Agent — Vini Assef</title>
+  <meta name="description" content="How this static site was built and published to GitHub Pages with the help of an AI agent, and what that division of labor looks like.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <main>
+    <header class="page-header">
+      <p class="site"><a href="../../">Vini Assef</a></p>
+      <p class="post-kind">Stock</p>
+      <h1>Publishing This Site with an AI Agent</h1>
+      <p class="post-meta"><time datetime="2026-12-04">December 4, 2026</time></p>
+    </header>
+
+    <hr>
+
+    <article class="post-body">
+      <p>
+        This site is intentionally boring to maintain: a few static HTML files, one stylesheet,
+        no build step, no framework, and no database. The whole thing is published by GitHub
+        Pages straight from the repository.
+      </p>
+      <p>
+        What made it possible to ship quickly is that I did not write most of the markup myself.
+        I described the site I wanted in plain language, and an AI agent translated that
+        description into HTML and CSS. When something looked wrong, I said so — "the text column
+        is too narrow", "use a serif face for the body", "add icons to the contact links" — and
+        the agent made the change. I never had to remember the exact CSS property, the correct
+        SVG path, or the order of attributes in a meta tag.
+      </p>
+      <p>
+        The same was true for GitHub Pages. I did not walk through the settings screen step by
+        step or debug a Jekyll build. The agent set up the files the way Pages expects them,
+        including an empty <code>.nojekyll</code> file so the site is served as-is instead of
+        being processed by Jekyll. Publishing became: commit, push, wait a minute, reload.
+      </p>
+
+      <h2>Who does what</h2>
+      <p>
+        That division of labor is worth being explicit about, because it is easy to misread as
+        "the AI built the site." It did not. I brought the intent: what the site is for, who it
+        is for, the tone, the constraints, the decision to keep it static, and the judgment about
+        when a change was good enough. The agent brought speed and recall: boilerplate, syntax,
+        cross-browser details, and the patience to make the same small edit for the tenth time.
+      </p>
+      <p>
+        The result is a site I can still read and edit by hand. That matters more than it sounds.
+        If the agent disappeared tomorrow, the files would still make sense: one
+        <code>index.html</code>, a <code>styles.css</code>, a <code>blog/</code> directory, and a
+        <code>.nojekyll</code> marker. No generated bundle, no lockfile, no service to keep alive.
+      </p>
+
+      <h2>Adding the next post</h2>
+      <p>
+        Because there is no build step, adding an article is equally unremarkable: copy an
+        existing post, change the text, and add a link on the homepage and on the writing index.
+        There is nothing to rebuild and nothing to deploy by hand. The repository is the site.
+      </p>
+      <p>
+        For me, this is the useful version of working with an AI agent. Not outsourcing the
+        thinking, but removing the friction between having an idea and putting it on the
+        internet. The thinking stays mine. The typing gets faster.
+      </p>
+    </article>
+
+    <footer class="post-footer">
+      <a href="../">← All posts</a>
+    </footer>
+  </main>
+</body>
+</html>
