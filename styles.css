@@ -132,29 +132,19 @@ a:focus-visible {
 }
 
 .post-list {
-  display: grid;
-  gap: 1.5rem;
   margin: 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: post;
-}
-
-.post-list li {
-  position: relative;
   padding-left: 2.5rem;
-  counter-increment: post;
+  list-style: decimal;
 }
 
-.post-list li::before {
-  content: counter(post);
-  position: absolute;
-  top: 0.1em;
-  left: 0;
+.post-list li + li {
+  margin-top: 1.5rem;
+}
+
+.post-list li::marker {
   color: var(--muted);
   font-size: 1.05rem;
   font-weight: 500;
-  line-height: 1.35;
   font-variant-numeric: tabular-nums;
 }
 
