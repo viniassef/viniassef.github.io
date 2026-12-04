@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vini Assef</title>
+  <meta name="description" content="Vini Assef — backend engineer building and designing distributed, resilient Python backends.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --text: #2f2f2f;
+      --muted: #6a6a6a;
+      --rule: #e6e6e6;
+      --accent: #2f2f2f;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--text);
+      font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main {
+      max-width: 40rem;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem 4rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.9rem, 5vw, 2.35rem);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .role {
+      margin: 0.45rem 0 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    hr {
+      margin: 2rem 0;
+      border: 0;
+      border-top: 1px solid var(--rule);
+    }
+
+    .about p {
+      margin: 0 0 1.1rem;
+    }
+
+    .about p:last-child {
+      margin-bottom: 0;
+    }
+
+    .contact {
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--rule);
+      font-size: 0.9875rem;
+    }
+
+    .contact ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.4rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-color: #b9b9b9;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+      transition: text-decoration-color 120ms ease;
+    }
+
+    a:hover {
+      text-decoration-color: currentColor;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    @media (max-width: 30rem) {
+      main {
+        padding-top: 3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Vini Assef</h1>
+      <p class="role">Backend Engineering</p>
+    </header>
+
+    <hr>
+
+    <section class="about" aria-label="About">
+      <p>
+        Senior backend engineer with 15+ years of experience building and designing
+        distributed, resilient Python backends.
+      </p>
+      <p>
+        My core stack is Python, Django, FastAPI, Postgres, Docker, Kubernetes, AWS,
+        and message systems. I have delivered solutions across sectors including
+        finance, EdTech, and telecom, among others, with focus on high performance
+        and low maintenance costs.
+      </p>
+      <p>
+        I care about business requirements and pragmatic architecture: systems that
+        are simple to operate, easy to evolve, dependable under load, and backed by
+        maintainable, automatically tested code.
+      </p>
+    </section>
+
+    <footer class="contact">
+      <ul>
+        <li><a href="mailto:viniassef@gmail.com">viniassef@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/viniassef" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://github.com/viniassef" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      </ul>
+    </footer>
+  </main>
+</body>
+</html>
