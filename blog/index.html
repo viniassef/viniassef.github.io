@@ -24,24 +24,29 @@
 
     <hr>
 
-    <ol class="post-list" reversed>
+    <ol class="post-list" reversed start="2">
       <!--
-        NEWEST FIRST: add new post links at the top of this list, before older ones.
-        The list is numbered automatically and in reverse: the oldest post is 1,
-        so the newest post gets the highest number. Do not add numbers to the
-        titles or links.
+        NUMBERING RULE
+        - Posts are ordered newest first.
+        - Numbers decrease down the list: the newest post gets the number in the
+          <ol start="..."> attribute, and each older post counts down by one.
+        - This page lists all posts, so keep start equal to the number of the newest
+          post and increment it by 1 when adding a new post.
+        - Do not type numbers into the titles or links; the browser renders them.
 
-        To add a post, copy the commented template inside this comment, paste it
-        right after the comment ends, and replace the placeholders. The href must
-        point to a post directory that contains an index.html (for example,
-        my-new-post/). Use "Flow" or "Stock" after the dot to label the kind of post.
+        ADDING A POST
+        Copy the commented template inside this comment, paste it right after the
+        comment ends, and replace the placeholders. The href must point to a post
+        directory that contains an index.html (for example, my-new-post/). Use
+        "Flow" or "Stock" after the dot to label the kind of post.
 
         <li>
           <a class="post-title" href="my-new-post/">My New Post Title</a>
           <p class="post-meta"><time datetime="YYYY-MM-DD">Month D, YYYY</time> · Flow</p>
         </li>
 
-        Also add the same entry to ../index.html.
+        Also add the same entry to ../index.html, which shows only the 5 most recent
+        posts.
       -->
       <li>
         <a class="post-title" href="publishing-this-site-with-an-ai-agent/">Publishing This Site with an AI Agent</a>
