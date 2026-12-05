@@ -14,5 +14,5 @@ This project is a personal site.
 
 1. Copy an existing post directory in `blog/` and rename it.
 2. Update the title, description, date, and article content.
-3. Add a link to it in `index.html` and `blog/index.html`.
+3. Add a link to it in `index.html` and `blog/index.html`. The homepage keeps only the 5 most recent posts, and both lists are numbered in decreasing order; update the `start` attribute on each list. See the comments inside those files for the exact steps.
 4. Commit and push. GitHub Pages publishes the changes.
