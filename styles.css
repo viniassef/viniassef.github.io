@@ -186,6 +186,10 @@ a:focus-visible {
   vertical-align: -0.14em;
 }
 
+.site-sep {
+  margin: 0 1rem;
+}
+
 .site a:hover {
   color: var(--text);
   text-decoration: underline;
