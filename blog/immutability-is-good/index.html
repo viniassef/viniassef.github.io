@@ -39,7 +39,7 @@
 
       <p>
 
-      In programming languages, immutable objects don't bring side-effects to the program. Immutable function arguments don't cause problems to the caller. In C++ the keyword <code>const</code> guarantees the value of that object doesn't change. It allows the compiler to optimise machine code.
+    In programming languages, immutable objects don't bring side-effects to the program. Immutable function arguments don't cause problems to the caller. The keyword <code>const</code> in C++ (and also in other programming languages) allows the compiler to optimise machine code and to check against misbehaviour at compile time. The final code runs faster. Rust pushes it further: variables are immutable by default.
 
       </p>
 
@@ -59,7 +59,7 @@
 
       <p> 
 
-      This separation of build time (configuration) and run time (instantiation) allows faster server initialization, faster rollbacks, and faster recovery. As a consequence, the whole system responds quicker when necessary, i.e., when it is under high pressure, new replicas (horizontal scaling) start faster and the system recovers the normal state faster.
+      Separation of build time (configuration) and run time (instantiation) is a core concept in modern distributed systems running in the cloud. It is so ingrained that we usually don't think much about it. It allows faster server initialization, faster rollbacks, and faster recovery. As a consequence, the whole system responds quicker when necessary, i.e., when it is under high pressure, new replicas (horizontal scaling) start faster and the system recovers the normal state faster as well.
 
       </p>
 
