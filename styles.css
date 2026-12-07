@@ -321,6 +321,15 @@ a:focus-visible {
   margin-bottom: 0;
 }
 
+.post-body .note {
+  margin: 0 0 1.6rem;
+  padding: 0.9rem 1.1rem;
+  border-left: 3px solid var(--rule);
+  background: var(--code-bg);
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
 .post-body code {
   padding: 0.12em 0.35em;
   background: var(--code-bg);
