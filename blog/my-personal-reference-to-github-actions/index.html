@@ -72,6 +72,81 @@
           <li><code>$GITHUB_ACTOR</code>: user who caused the workflow to start. In event <code>push</code> this is the user who pushed the changes to the repository (<code>viniassef</code>).</li>
       </ul>
 
+
+      <h2>Let Telegram notify you when a new PR is created</h2>
+
+      <p>
+      Add a workflow that sends a Telegram message when a PR is opened. Using <code>pull_request</code> lets it notify about PRs. The workflow below only reads PR metadata and <strong>does not check out or run PR code</strong>.
+      </p>
+
+      <ol>
+        <li>Create a Telegram bot with <a href="https://t.me/BotFather">@BotFather</a>, and find the chat ID for the conversation or group where you want notifications.</li>
+        <li>
+          In <strong>Settings → Secrets and variables → Actions</strong> for your repository, add these variables below as repository secrets:
+          <ul>
+              <li><code>TELEGRAM_BOT_TOKEN</code>. @BotFather tells you this one as soon as you have the bot created. It looks like <code>7463598704:BBEuqXKmkH88t7ZN0jWE_GRQFmB-vQ5dIha</code></li>
+              <li><code>TELEGRAM_CHAT_ID</code>. You get this just after sending the first message to your bot. Open a terminal window and issue this command: <code>curl https://api.telegram.org/bot&lt;TELEGRAM_BOT_TOKEN&gt;/getUpdates</code>. It returns a JSON string. Get the value of the key <code>id</code> inside the <code>chat</code> object.</li>
+          </ul>
+        </li>
+        <li>
+          Add this file to the repository (<code>.github/workflows/telegram-pr.yml</code>):
+          <pre><code class="language-yaml">name: Telegram PR notification
+
+on:
+  pull_request:
+    types: [opened]
+
+jobs:
+  notify:
+    runs-on: ubuntu-slim
+    steps:
+      - name: Send Telegram message
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          REPOSITORY: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: |
+          python - &lt;&lt;'EOF'
+          import json
+          import os
+          from urllib.request import Request, urlopen
+
+          message = (
+              f"🔔 New PR opened in {os.environ['REPOSITORY']}\n"
+              f"#{os.environ['PR_NUMBER']}: {os.environ['PR_TITLE']}\n"
+              f"By {os.environ['PR_AUTHOR']}\n"
+              f"{os.environ['PR_URL']}"
+          )
+
+          token = os.environ['TELEGRAM_BOT_TOKEN']
+          url = f"https://api.telegram.org/bot{token}/sendMessage"
+          body = json.dumps({
+              "chat_id": os.environ["TELEGRAM_CHAT_ID"],
+              "text": message,
+          }).encode()
+
+          request = Request(
+              url,
+              data=body,
+              headers={"Content-Type": "application/json"}
+          )
+          with urlopen(request, timeout=15) as response:
+              result = json.load(response)
+
+          if not result.get("ok"):
+              raise SystemExit("Telegram API did not accept the message")
+          EOF</code></pre>
+        </li>
+      </ol>
+
+      <p>
+      If you use a group, add the bot to it and make sure it can send messages.
+      </p>
+
     </article>
 
     <nav class="post-nav" aria-label="Post navigation">
