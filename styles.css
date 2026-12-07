@@ -89,19 +89,15 @@ html {
 }
 
 body {
+  max-width: 57.6rem;
   margin: 0;
+  padding: 4.5rem 1.5rem 4rem;
   background: #fff;
   color: var(--text);
   font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 1.275rem;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
-}
-
-main {
-  max-width: 57.6rem;
-  margin: 0;
-  padding: 4.5rem 1.5rem 4rem;
 }
 
 h1 {
@@ -360,7 +356,7 @@ a:focus-visible {
 }
 
 @media (max-width: 30rem) {
-  main {
+  body {
     padding-top: 3rem;
   }
 
