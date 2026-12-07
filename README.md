@@ -29,7 +29,27 @@ Then open http://localhost:8000 in your browser.
 
 ## Adding a post
 
-1. Copy an existing post directory in `blog/` and rename it.
+1. Copy an existing post directory in `blog/` and rename it; the directory name is the post's URL slug.
 2. Update the title, description, date, and article content.
-3. Add a link to it in `index.html` and `blog/index.html`. The homepage keeps only the 5 most recent posts, and both lists are numbered in decreasing order; update the `start` attribute on each list. See the comments inside those files for the exact steps.
+3. Add the post to the lists in `index.html` and `blog/index.html`, following the rules below.
 4. Commit and push. GitHub Pages publishes the changes.
+
+### Post lists
+
+Both lists are ordered newest first and numbered with a decreasing countdown:
+
+- The newest post gets the number in the list's `<ol start="...">` attribute, and each older post counts down by one.
+- When adding a post, increment `start` by 1 on both lists.
+- Never type numbers into titles or links; the browser renders them.
+- `blog/index.html` lists every post. `index.html` keeps only the 5 most recent: after inserting a new entry at the top, delete the oldest if the list now has more than 5 items. With six posts it shows 6, 5, 4, 3, 2; post 1 is omitted.
+
+Paste this template as the first `<li>` in both lists:
+
+```html
+<li>
+  <a class="post-title" href="my-new-post/">My New Post Title</a>
+  <p class="post-meta"><time datetime="YYYY-MM-DD">Month D, YYYY</time> · Flow</p>
+</li>
+```
+
+The `href` must point to a post directory that contains an `index.html`: use `blog/my-new-post/` in `index.html` and `my-new-post/` in `blog/index.html`. Use `Flow` or `Stock` after the dot to label the kind of post.
