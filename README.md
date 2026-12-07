@@ -10,6 +10,12 @@ This project is a personal site.
 - `blog/<slug>/index.html` — individual posts
 - `.nojekyll` — tells GitHub Pages to serve the files as-is
 
+## Fonts
+
+IBM Plex Sans, Serif, and Mono are self-hosted from `assets/fonts/`, with
+`@font-face` declarations in `styles.css`. They are licensed under the SIL Open
+Font License 1.1; see `assets/fonts/OFL.txt`.
+
 ## Serving locally
 
 The site is plain static HTML, so you can preview it with Python's built-in server:
