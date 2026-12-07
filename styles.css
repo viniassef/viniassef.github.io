@@ -201,19 +201,12 @@ a:focus-visible {
 
 .post-list {
   margin: 0;
-  padding-left: 2.5rem;
-  list-style: decimal;
+  padding-left: 0;
+  list-style: none;
 }
 
 .post-list li + li {
   margin-top: 1.5rem;
-}
-
-.post-list li::marker {
-  color: var(--muted);
-  font-size: 1.05rem;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
 }
 
 .post-title {
