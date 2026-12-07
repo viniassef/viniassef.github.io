@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Personal Reference to GitHub Actions — Vini Assef</title>
+  <meta name="description" content="A personal reference to GitHub Actions: what workflows, jobs, steps, actions and events are, with examples, and how they fit together.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <main>
+    <header class="page-header">
+      <p class="site">
+        <a href="../../">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 10.5 9-7.5 9 7.5"></path><path d="M5.5 9.5V21h13V9.5"></path><path d="M9.75 21v-6h4.5v6"></path></svg>Vini Assef's main page
+        </a>
+        <span class="site-sep" aria-hidden="true">|</span>
+        <a href="../">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z"></path><path d="M14 2.5V8h5.5"></path><path d="M8.5 12.5h7"></path><path d="M8.5 16h5"></path></svg>All posts
+        </a>
+      </p>
+      <p class="post-kind">Stock</p>
+      <h1>My Personal Reference to GitHub Actions</h1>
+      <p class="post-meta"><time datetime="2026-12-06">December 6, 2026</time></p>
+    </header>
+
+    <hr>
+
+    <article class="post-body">
+
+      <h2>Concepts</h2>
+      <p>
+      GitHub Actions is a CI/CD automation platform. It runs workflows for repositories.
+      </p>
+
+      <p>
+      A <em>workflow</em> is an automation. It defines its triggers (events), what to accomplish (jobs) and how (steps of a job). All in an YAML file. An example of workflow is: "deploy to prod".
+      </p>
+
+      <p>
+      <em>Jobs</em> run inside a runner (an independent VM) using a chosen image. E.g., <code>ubuntu-slim</code>, <code>ubuntu-latest</code>. By default, jobs run in parallel. Jobs can (and usually have) several steps. An example of a job is: "run tests".
+      </p>
+
+      <p>
+      Each <em>step</em> is a task in a job. A step can run a normal Linux command, a script present within the repository, or a pre-built action (usually developed by other person). An <em>action</em> is a module, re-used by other people. By default, steps run sequentially. They run within the job's runner, sharing the same environment, but in separate shells. Likewise a <code>Makefile</code>. A failed step (non-zero return code) stops the job. Examples of steps are: "build the application", "run unit tests", "run integration tests".
+      </p>
+
+      <p>
+      <em>Events</em> start workflows. Each workflow determines which events start itself. Events are "things" that happen. Examples are: someone pushes changes to the repository, a pull request is opened, a pull request is approved, code is merged into the main branch, someone clicks on a button on the GitHub UI to start the workflow, a date/time is reached (Sunday, 11am).
+      </p>
+
+      <p>
+      An overview: when an event associated with a given workflow is triggered, the workflow starts. One runner spins up for each job in that workflow. Jobs run in parallel, one step a time for each job. When a step ends with a non-zero return code, the job fails. If everything succeed, the job ends normally and the workflow is considered successful.
+      </p>
+
+      <h2>Useful preset variables</h2>
+
+      <p>
+      These environment variables are preset and can be used in steps:
+      </p>
+
+      <ul>
+
+          <li><code>$GITHUB_SHA</code>: the sha code of the commit the workflow runs for (<code>7af0cd5d3e01d526fcb5d2a27a8392b3b71ee5a2</code>).</li>
+          <li><code>$GITHUB_REF</code>: the reference (<code>refs/heads/main</code>).</li>
+          <li><code>$GITHUB_REF_TYPE</code>: "branch" or "tag".</li>
+          <li><code>$GITHUB_REF_NAME</code>: the name of the branch or the tag (<code>main</code>).</li>
+          <li><code>$GITHUB_REPOSITORY</code>: repository name (<code>viniassef/learn-github-actions</code>). </li>
+          <li><code>$GITHUB_ACTOR</code>: user who caused the workflow to start. In event <code>push</code> this is the user who pushed the changes to the repository (<code>viniassef</code>).</li>
+      </ul>
+
+    </article>
+
+    <nav class="post-nav" aria-label="Post navigation">
+      <a href="../">← All posts</a>
+    </nav>
+
+    <footer class="contact">
+      <ul>
+        <li>
+          <a href="mailto:viniassef@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="4.5" width="19" height="15" rx="2"></rect><path d="m3 6.5 9 6 9-6"></path></svg>viniassef@gmail.com
+          </a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/viniassef" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"></path></svg>LinkedIn
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/viniassef" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg>GitHub
+          </a>
+        </li>
+      </ul>
+    </footer>
+  </main>
+</body>
+</html>
