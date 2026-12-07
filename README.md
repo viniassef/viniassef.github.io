@@ -10,6 +10,16 @@ This project is a personal site.
 - `blog/<slug>/index.html` — individual posts
 - `.nojekyll` — tells GitHub Pages to serve the files as-is
 
+## Serving locally
+
+The site is plain static HTML, so you can preview it with Python's built-in server:
+
+```sh
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000 in your browser.
+
 ## Adding a post
 
 1. Copy an existing post directory in `blog/` and rename it.
