@@ -6,6 +6,7 @@ This project is a personal site.
 
 - `index.html` — homepage
 - `styles.css` — shared styles
+- `assets/icons.svg` — shared SVG icon sprite, referenced with `<use>`
 - `blog/index.html` — writing index
 - `blog/<slug>/index.html` — individual posts
 - `.nojekyll` — tells GitHub Pages to serve the files as-is
