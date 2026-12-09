@@ -19,13 +19,28 @@ Font License 1.1; see `assets/fonts/OFL.txt`.
 
 ## Serving locally
 
-The site is plain static HTML, so you can preview it with Python's built-in server:
+The site is plain static HTML, served by Python's built-in HTTP server:
+
+```sh
+make serve
+```
+
+Then open http://localhost:8000 in your browser.
+
+`make serve` binds to `127.0.0.1:8000` by default. Override the port (or host) on
+the command line:
+
+```sh
+make serve PORT=4242
+make serve HOST=0.0.0.0 PORT=4242
+```
+
+Run `make` on its own to list the available targets. Without `make`, run the same
+server directly:
 
 ```sh
 python3 -m http.server 8000
 ```
-
-Then open http://localhost:8000 in your browser.
 
 ## Adding a post
 
