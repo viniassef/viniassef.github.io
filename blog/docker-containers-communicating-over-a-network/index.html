@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Docker Containers Communicating Over a Network — Vini Assef</title>
+  <meta name="description" content="Two Docker containers can only reach each other when they share a network. A short walkthrough: create a network, attach a running Postgres container, and connect with psql from another container.">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <header class="page-header">
+    <nav class="site" aria-label="Breadcrumb">
+      <a href="../../">
+        <svg aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#home"></use></svg>Vini Assef's main page
+      </a>
+      <span class="site-sep" aria-hidden="true">|</span>
+      <a href="../">
+        <svg aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#posts"></use></svg>All posts
+      </a>
+    </nav>
+    <p class="post-kind">Flow</p>
+    <h1>Docker Containers Communicating Over a Network</h1>
+    <p class="post-meta"><time datetime="2026-12-10">December 10, 2026</time></p>
+  </header>
+
+  <hr>
+
+  <main>
+    <article class="post-body">
+      <p>
+        I have a Docker container running Postgres:
+      </p>
+
+      <pre><code class="language-console">$ docker container run --rm --name pgserver -p 5432:5432 -e POSTGRES_PASSWORD=seekret postgres:latest
+$ docker container ls
+CONTAINER ID   IMAGE                COMMAND                  CREATED        STATUS        PORTS      NAMES
+3e158f300478   postgres:18-alpine   "docker-entrypoint.s…"   1 minute ago   Up 1 minute   5432/tcp   pgserver</code></pre>
+
+      <p>
+        I want to connect to it, but I don't have <code>psql</code> installed on my machine. What can I do?
+      </p>
+
+      <ol>
+        <li>Run <code>docker exec psql</code> on the same already running container.</li>
+        <li>Spin up a new Postgres Docker container to run <code>psql</code> from there.</li>
+      </ol>
+
+      <p>Let's go with the second option:</p>
+
+      <pre><code class="language-console">$ docker container run -it --rm postgres:18-alpine psql postgres://postgres:seekret@pgserver
+psql: error: could not translate host name "pgserver" to address: Name does not resolve</code></pre>
+
+      <p>
+        Host name <code>pgserver</code> cannot be resolved. It means the network this new container is in can't see <code>pgserver</code>. To solve that you have to:
+      </p>
+
+      <ol>
+        <li>Create a Docker network.</li>
+        <li>Connect both containers (server and client) to the same network.</li>
+      </ol>
+
+      <p>Step 1:</p>
+
+      <pre><code class="language-sh">$ docker network create pglan</code></pre>
+
+      <p>Step 2:</p>
+
+      <pre><code class="language-console">$ docker network connect pglan pgserver
+$ docker container run -it --rm --network pglan postgres:18-alpine psql postgres://postgres:seekret@pgserver
+psql (18.7)
+Type "help" for help.
+
+postgres=#</code></pre>
+
+      <p>Now you are connected to the server from another container.</p>
+    </article>
+
+    <nav class="post-nav" aria-label="Post navigation">
+      <a href="../">← All posts</a>
+    </nav>
+  </main>
+
+  <footer class="contact">
+    <ul>
+      <li>
+        <a href="mailto:viniassef@gmail.com">
+          <svg aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#mail"></use></svg>viniassef@gmail.com
+        </a>
+      </li>
+      <li>
+        <a href="https://www.linkedin.com/in/viniassef" target="_blank" rel="noopener noreferrer">
+          <svg aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#linkedin"></use></svg>LinkedIn
+        </a>
+      </li>
+      <li>
+        <a href="https://github.com/viniassef" target="_blank" rel="noopener noreferrer">
+          <svg aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#github"></use></svg>GitHub
+        </a>
+      </li>
+    </ul>
+  </footer>
+</body>
+</html>
